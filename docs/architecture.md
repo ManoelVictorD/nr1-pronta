@@ -1,0 +1,2 @@
+# Arquitetura — NR1 Pronta
+PWA estático (demo SaaS multi-empresa local): `index.html` + `src/main.js` (UI, só `textContent`) + `src/lib/nr1.js` (núcleo puro: 10 fatores psicossociais, 20 afirmações, agregação anônima k ≥ 5 com supressão anti-diferenciação, matriz probabilidade × gravidade, inventário PGR, plano de ação, relatório/CSV/JSON agregado) + `src/styles.css` (verde-petróleo + menta + areia + âmbar). Estado demo em `localStorage`; service worker cacheia só shell/assets. Sem servidor, sem conta real, sem identificador de respondente — por desenho, não por promessa.

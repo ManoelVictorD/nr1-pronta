@@ -1,0 +1,26 @@
+{
+  "description": "NR-1 riscos psicossociais no PGR (Portaria MTE 1.419/2024): diagnóstico anônimo por setor com k≥5 (LGPD), inventário de riscos e plano de ação com responsável e prazo — demo local multi-empresa, gratuito pt-BR. Não substitui o profissional de SST.",
+  "devDependencies": {
+    "jsdom": "^27.4.0",
+    "playwright-core": "^1.55.0",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "name": "nr1-pronta",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "console-check": "node scripts/console-check.mjs",
+    "dev": "vite",
+    "fuzz": "node scripts/fuzz.mjs",
+    "lint": "node --check src/main.js && node --check src/lib/nr1.js && node --check scripts/console-check.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
