@@ -1,7 +1,7 @@
 {
   "description": "NR-1 riscos psicossociais no PGR (Portaria MTE 1.419/2024): diagnóstico anônimo por setor com k≥5 (LGPD), inventário de riscos e plano de ação com responsável e prazo — demo local multi-empresa, gratuito pt-BR. Não substitui o profissional de SST.",
   "devDependencies": {
-    "jsdom": "^27.4.0",
+    "jsdom": "^31.2.0",
     "playwright-core": "^1.55.0",
     "vite": "^6.4.6",
     "vitest": "^5.1.2"
