@@ -55,3 +55,9 @@ npm run build   # Vite → dist/
 Segurança: ver [SECURITY.md](SECURITY.md) e [THREAT-MODEL.md](THREAT-MODEL.md). Licença MIT.
 
 - **Canary token (A49):** geração tentada em 14/12/2026 (canarytokens.com, 3 tentativas) — a rota externa travou sem retornar token; ressalva registrada no THREAT-MODEL.md para plantar na próxima passada.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/images/static/xnw1orquhv6dz8uadujjmglv9/submit.aspx — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
