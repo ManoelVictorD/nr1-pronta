@@ -20,7 +20,6 @@ PWA estático (Vite + JS puro) de diagnóstico de riscos psicossociais da NR-1: 
 ## Baseline
 Seções 1 + 3 (site estático/PWA) da baseline; itens de servidor/banco são N/A por não haver servidor — registrado aqui, sem exceção de item aplicável. Console totalmente silencioso (A39) verificado em CI e ao vivo.
 
-- **Canary token (A49):** geração tentada em 14/12/2026 via canarytokens.com (3 tentativas: curl ×2 e Python) — a rota externa travou/encerrou a sessão nas três, sem retornar token. Ressalva registrada; plantar na próxima passada em que a rota responder (URL tipo web, nunca credencial, nunca acessada por nós).
 
 ## Cobertura por catálogo (A57–A64) — auditoria quíntupla 14/12/2026
 
