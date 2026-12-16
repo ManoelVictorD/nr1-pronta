@@ -28,3 +28,11 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid
 #toast.visivel{opacity:1}.erro{color:var(--critico);font-weight:700}
 textarea{width:100%;min-height:120px;border:1px solid var(--borda);border-radius:10px;padding:12px;font:inherit}
 @media(max-width:640px){.hero{padding:22px}.hero h1{font-size:1.6rem}nav{margin-left:0}}
+
+/* Personalidade onda 3 (16/12/2026): capacete de segurança — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(45deg,#c2410c10 0 10px,transparent 10px 20px)}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:10px}
+button,.botao{border-radius:10px}
+header{border-bottom:4px solid #c2410c}
+table{display:block;max-width:100%;overflow-x:auto}
