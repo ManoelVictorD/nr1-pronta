@@ -52,7 +52,21 @@ export const PERGUNTAS = FATORES.flatMap((f) => f.perguntas.map((texto, i) => ({
 
 export function textoSeguro(v, max = 200) {
   if (typeof v !== 'string') return '';
-  return v.replace(/[\u0000-\u001f\u007f<>"]/g, '').trim().slice(0, max);
+  // Controles, bidi/zero-width (disfarce visual) e HTML fora; corte por
+  // code point para nunca partir um par substituto (emoji) ao meio.
+  const limpo = v.replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff"]/g, '').trim();
+  return [...limpo].slice(0, max).join('');
+}
+// Data ISO de calendário real: 2026-02-30 NÃO vira 02/03 em silêncio.
+export function dataValidaISO(iso) {
+  if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  const t = Date.parse(`${iso}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === iso;
+}
+const hojeValido = (iso) => (dataValidaISO(iso) ? iso : new Date().toISOString().slice(0, 10));
+// Escape de markdown para texto do usuário em relatório exportado.
+export function escaparMarkdown(v) {
+  return String(v ?? '').replace(/([\\`*_\[\]()#+\-|>])/g, '\\$1');
 }
 // Normaliza uma resposta anônima: só setor + notas válidas das perguntas
 // conhecidas. Qualquer outro campo (nome, e-mail, texto livre) é descartado.
@@ -69,7 +83,7 @@ export function normalizarResposta(r) {
   return { setor, notas };
 }
 export function classificarMedia(media) {
-  if (typeof media !== 'number' || Number.isNaN(media)) return null;
+  if (typeof media !== 'number' || !Number.isFinite(media) || media < 1 || media > 5) return null;
   if (media >= 4.2) return { id: 'critico', rotulo: 'Crítico' };
   if (media >= 3.4) return { id: 'alto', rotulo: 'Alto' };
   if (media >= 2.6) return { id: 'moderado', rotulo: 'Moderado' };
@@ -77,6 +91,7 @@ export function classificarMedia(media) {
 }
 // Probabilidade (1–4) derivada da média de exposição; nível = P × G (1–16).
 export function probabilidadeDaMedia(media) {
+  if (typeof media !== 'number' || !Number.isFinite(media) || media < 1 || media > 5) return null;
   if (media >= 4.2) return 4;
   if (media >= 3.4) return 3;
   if (media >= 2.6) return 2;
@@ -146,19 +161,19 @@ export function prazoSugeridoDias(classe) {
   return { critico: 15, alto: 30, moderado: 60, baixo: 90 }[classe] ?? 60;
 }
 export function somarDias(iso, dias) {
+  if (!dataValidaISO(iso) || !Number.isSafeInteger(dias) || Math.abs(dias) > 36500) return null;
   const t = Date.parse(`${iso}T00:00:00Z`);
-  if (Number.isNaN(t)) return null;
   return new Date(t + dias * 86400000).toISOString().slice(0, 10);
 }
 export function diasEntre(a, b) {
+  if (!dataValidaISO(a) || !dataValidaISO(b)) return null;
   const pa = Date.parse(`${a}T00:00:00Z`); const pb = Date.parse(`${b}T00:00:00Z`);
-  if (Number.isNaN(pa) || Number.isNaN(pb)) return null;
   return Math.round((pb - pa) / 86400000);
 }
 // Plano de ação a partir do inventário: responsável e prazo editáveis,
 // status acompanhável. Nunca inclui dado de respondente.
 export function gerarPlano(inventario, hojeISO) {
-  const hoje = typeof hojeISO === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(hojeISO) ? hojeISO : new Date().toISOString().slice(0, 10);
+  const hoje = hojeValido(hojeISO);
   return (Array.isArray(inventario) ? inventario : []).map((l, i) => ({
     id: `acao-${i + 1}`, setor: l.setor, fator: l.fator, fatorNome: l.fatorNome, classe: l.classe,
     acao: l.medidaSugerida, responsavel: '', prazo: somarDias(hoje, prazoSugeridoDias(l.classe)),
@@ -174,12 +189,12 @@ export function normalizarAcao(a) {
     id: textoSeguro(a.id, 40) || 'acao', setor: textoSeguro(a.setor, 60), fator: fator.id,
     fatorNome: fator.nome, classe: ['baixo', 'moderado', 'alto', 'critico'].includes(a.classe) ? a.classe : 'moderado',
     acao: textoSeguro(a.acao, 400) || fator.medida, responsavel: textoSeguro(a.responsavel, 80),
-    prazo: typeof a.prazo === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.prazo) ? a.prazo : '',
+    prazo: dataValidaISO(a.prazo) ? a.prazo : '',
     status: STATUS_ACAO.includes(a.status) ? a.status : 'pendente', evidencia: textoSeguro(a.evidencia, 200),
   };
 }
 export function resumoPlano(plano, hojeISO) {
-  const hoje = typeof hojeISO === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(hojeISO) ? hojeISO : new Date().toISOString().slice(0, 10);
+  const hoje = hojeValido(hojeISO);
   const acoes = (Array.isArray(plano) ? plano : []).map(normalizarAcao).filter(Boolean);
   return {
     total: acoes.length,
@@ -188,17 +203,23 @@ export function resumoPlano(plano, hojeISO) {
     semResponsavel: acoes.filter((a) => !a.responsavel).length,
   };
 }
-const escCSV = (v) => `"${String(v ?? '').replaceAll('"', '""')}"`;
+// Aspas + anti formula-injection: célula começando com = + - @ (ou tab/CR)
+// ganha apóstrofo — planilha não executa texto de setor/medida como fórmula.
+const escCSV = (v) => {
+  const texto = String(v ?? '');
+  const seguro = /^[=+\-@\t\r]/.test(texto) ? `'${texto}` : texto;
+  return `"${seguro.replaceAll('"', '""')}"`;
+};
 export function inventarioCSV(linhas) {
   const cab = 'setor,fator,media_exposicao,respostas_no_grupo,probabilidade,gravidade,nivel,classe,medida_sugerida';
   return [cab, ...(Array.isArray(linhas) ? linhas : []).map((l) => [escCSV(l.setor), escCSV(l.fatorNome), l.media, l.n, l.probabilidade, l.gravidade, l.nivel, l.classe, escCSV(l.medidaSugerida)].join(','))].join('\n') + '\n';
 }
 export function relatorioMarkdown(empresa, respostas, plano, hojeISO) {
-  const hoje = typeof hojeISO === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(hojeISO) ? hojeISO : new Date().toISOString().slice(0, 10);
+  const hoje = hojeValido(hojeISO);
   const r = resultadoEmpresa(respostas);
   const inv = gerarInventario(respostas);
   const linhas = [
-    `# Riscos psicossociais (NR-1) — ${textoSeguro(empresa, 80) || 'Empresa demo'}`, '',
+    `# Riscos psicossociais (NR-1) — ${escaparMarkdown(textoSeguro(empresa, 80) || 'Empresa demo')}`, '',
     `- Gerado em: ${hoje} · Vigência da obrigação no PGR: ${VIGENCIA} (Portaria MTE nº 1.419/2024)`,
     `- Suspensão das sanções (STF, ADPF 1316): vence por volta de ${SANCOES_SUSPENSAS_ATE} — a obrigação nunca foi suspensa.`,
     `- Anonimato: resultados só em grupos com k ≥ ${K_MIN} respostas (LGPD). Setores visíveis: ${r.visiveis}; suprimidos: ${r.suprimidos}.`,
@@ -207,17 +228,17 @@ export function relatorioMarkdown(empresa, respostas, plano, hojeISO) {
     '## Resultado por setor', '',
   ];
   for (const s of r.setores) {
-    if (s.suprimido) { linhas.push(`- **${s.setor}**: suprimido (grupo < ${K_MIN} respostas).`); continue; }
-    linhas.push(`- **${s.setor}** (${s.n} respostas): média ${s.mediaGeral}/5 (${s.classeGeral})`);
+    if (s.suprimido) { linhas.push(`- **${escaparMarkdown(s.setor)}**: suprimido (grupo < ${K_MIN} respostas).`); continue; }
+    linhas.push(`- **${escaparMarkdown(s.setor)}** (${s.n} respostas): média ${s.mediaGeral}/5 (${s.classeGeral})`);
     for (const f of s.fatores) linhas.push(`  - ${f.nome}: ${f.media}/5 (${f.classe})`);
   }
   linhas.push('', '## Inventário de riscos (para o PGR)', '');
   if (!inv.length) linhas.push('Nenhum fator moderado ou acima nos setores visíveis.');
-  for (const l of inv) linhas.push(`- [${l.classe}] ${l.setor} — ${l.fatorNome}: média ${l.media}/5, nível ${l.nivel} (P${l.probabilidade} × G${l.gravidade}). Medida: ${l.medidaSugerida}`);
+  for (const l of inv) linhas.push(`- [${l.classe}] ${escaparMarkdown(l.setor)} — ${l.fatorNome}: média ${l.media}/5, nível ${l.nivel} (P${l.probabilidade} × G${l.gravidade}). Medida: ${l.medidaSugerida}`);
   linhas.push('', '## Plano de ação', '');
   const acoes = (Array.isArray(plano) ? plano : []).map(normalizarAcao).filter(Boolean);
   if (!acoes.length) linhas.push('Sem ações registradas.');
-  for (const a of acoes) linhas.push(`- [${a.status === 'concluida' ? 'x' : ' '}] (${a.classe}) ${a.setor} — ${a.fatorNome}: ${a.acao} Responsável: ${a.responsavel || 'a definir'} · Prazo: ${a.prazo || 'a definir'}${a.evidencia ? ` · Evidência: ${a.evidencia}` : ''}`);
+  for (const a of acoes) linhas.push(`- [${a.status === 'concluida' ? 'x' : ' '}] (${a.classe}) ${escaparMarkdown(a.setor)} — ${a.fatorNome}: ${escaparMarkdown(a.acao)} Responsável: ${escaparMarkdown(a.responsavel || 'a definir')} · Prazo: ${a.prazo || 'a definir'}${a.evidencia ? ` · Evidência: ${escaparMarkdown(a.evidencia)}` : ''}`);
   return linhas.join('\n') + '\n';
 }
 // Exportação: SÓ agregados de grupos k ≥ 5 + plano. Resposta individual e
@@ -240,8 +261,9 @@ export function validarImportacao(obj) {
   for (const s of obj.setores) {
     if (!s || typeof s !== 'object') return { ok: false, erro: 'Setor inválido na importação.' };
     // Reaplica o k ≥ 5 na importação: agregado pequeno não entra, mesmo forjado.
-    if (!Number.isInteger(s.n) || s.n < K_MIN) return { ok: false, erro: `Setor com grupo menor que ${K_MIN} recusado (anonimato k ≥ ${K_MIN}).` };
+    if (!Number.isInteger(s.n) || s.n < K_MIN || s.n > 1_000_000) return { ok: false, erro: `Setor com grupo menor que ${K_MIN} recusado (anonimato k ≥ ${K_MIN}).` };
     const nome = textoSeguro(s.setor, 60); if (!nome) return { ok: false, erro: 'Setor sem nome.' };
+    if (setores.some((x) => x.setor === nome)) return { ok: false, erro: 'Setor duplicado na importação.' };
     setores.push({ setor: nome, n: s.n });
   }
   const plano = Array.isArray(obj.plano) ? obj.plano.map(normalizarAcao).filter(Boolean).slice(0, 200) : [];
@@ -257,14 +279,17 @@ export function validarEstado(obj) {
     const nome = textoSeguro(e.nome, 80); if (!nome) return { ok: false, erro: 'Empresa sem nome.' };
     const respostas = (Array.isArray(e.respostas) ? e.respostas : []).slice(0, 5000).map(normalizarResposta).filter(Boolean);
     const plano = (Array.isArray(e.plano) ? e.plano : []).slice(0, 200).map(normalizarAcao).filter(Boolean);
-    empresas.push({ id: textoSeguro(e.id, 40) || `emp-${empresas.length}`, nome, respostas, plano });
+    let id = textoSeguro(e.id, 40) || `emp-${empresas.length}`;
+    const baseId = id; let sufixo = 1;
+    while (empresas.some((x) => x.id === id)) id = `${baseId}-${++sufixo}`;
+    empresas.push({ id, nome, respostas, plano });
   }
   return { ok: true, empresas };
 }
 export function exportarEstado(empresas) {
   return JSON.stringify({ versao: 1, empresas: (Array.isArray(empresas) ? empresas : []).slice(0, 20).map((e) => ({
     id: textoSeguro(e.id, 40), nome: textoSeguro(e.nome, 80),
-    respostas: (e.respostas ?? []).map(normalizarResposta).filter(Boolean),
+    respostas: (Array.isArray(e.respostas) ? e.respostas : []).slice(0, 5000).map(normalizarResposta).filter(Boolean),
     plano: (e.plano ?? []).map(normalizarAcao).filter(Boolean),
   })) });
 }

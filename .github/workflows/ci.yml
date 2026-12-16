@@ -49,6 +49,8 @@ jobs:
 
       - name: Testes (Vitest)
         run: npm test
+      - name: Coverage com threshold (elevação 16/12/2026)
+        run: npm run test:coverage
 
       - name: Build (Vite)
         run: npm run build

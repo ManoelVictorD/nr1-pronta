@@ -9,11 +9,11 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 |---|---|---|
 | Unidade | evidência | suíte em tests/nr1.test.js (+0 arquivos) rodando no CI |
 | Componente | evidência | testes de componente/módulo na suíte do CI |
-| Integração | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Integração | evidência | fluxo demo→inventário→plano→export/import em tests/profundidade.test.js (16/12/2026) |
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI (console silencioso A39/E2E) |
-| Acessibilidade | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Acessibilidade | evidência | axe-core sobre index.html em tests/profundidade.test.js (16/12/2026; contraste fora do jsdom, coberto visualmente) |
 | Visual/regressão | evidência | snapshot/screenshot na suíte |
 | Performance | evidência | orçamento/benchmark medido |
 | Carga | evidência | teste de carga no repo |
@@ -28,8 +28,8 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Property-based | evidência | propriedades com seed fixo (k≥5, monotonicidade, exportação) em tests/profundidade.test.js |
+| Snapshot | evidência | snapshot estrutural do CSV da demo em tests/__snapshots__/ |
 | Compatibilidade | evidência | matriz de versões no CI |
 | Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
@@ -47,4 +47,4 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: Integração, Acessibilidade, Pentest, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, i18n.
+Elevação 16/12/2026: coverage lib 97/87/100/100 com threshold 95/85/95/95, mutação Stryker no núcleo (break 70), CSV/markdown injection e datas estritas corrigidos. GAPs restantes nomeados: Pentest, Dispositivo, Responsivo, i18n.

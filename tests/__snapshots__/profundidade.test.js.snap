@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`integração — demo até plano/exportação > snapshot estrutural do CSV da demo (regressão visual de formato) 1`] = `
+"setor,fator,media_exposicao,respostas_no_grupo,probabilidade,gravidade,nivel,classe,medida_sugerida
+"Docentes","Assédio, violência e discriminação",3,15,2,4,8,alto,"Canal de denúncia sigiloso, apuração com prazo, tolerância zero e treinamento de prevenção."
+"Docentes","Carga e ritmo de trabalho",3,15,2,3,6,moderado,"Redimensionar demanda/equipe e priorizar entregas; revisar metas incompatíveis com a capacidade real."
+"Docentes","Jornada, pausas e descanso",3,15,2,3,6,moderado,"Garantir pausas e intervalo, limitar horas extras e desconexão fora do expediente."
+"Docentes","Relações, liderança e apoio",3,15,2,3,6,moderado,"Capacitar lideranças em gestão de pessoas e criar canal de mediação de conflitos."
+"Docentes","Mudanças e insegurança no emprego",3,15,2,3,6,moderado,"Comunicar mudanças com antecedência, critérios e canal de dúvidas."
+"Docentes","Equilíbrio trabalho–vida pessoal",3,15,2,3,6,moderado,"Planejar férias/folgas com cobertura e respeitar limites de contato fora do horário."
+"Docentes","Autonomia e controle sobre o trabalho",3,15,2,2,4,moderado,"Ampliar autonomia na execução e envolver a equipe em mudanças de processo."
+"Docentes","Clareza de papel e expectativas",3,15,2,2,4,moderado,"Descrever papéis, prioridades e critérios; rotina de feedback entre liderança e equipe."
+"Docentes","Reconhecimento e justiça",3,15,2,2,4,moderado,"Critérios transparentes de escala/promoção e reconhecimento regular do trabalho."
+"Docentes","Condições do ambiente de trabalho",3,15,2,2,4,moderado,"Corrigir condições físicas (ergonomia, ruído, temperatura) e manutenção preventiva."
+"
+`;
