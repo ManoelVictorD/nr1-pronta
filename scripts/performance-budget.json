@@ -1,0 +1,8 @@
+{
+  "paths": [
+    "dist"
+  ],
+  "maxBytes": 53366,
+  "maxGzipBytes": 27488,
+  "nota": "medido 46405 bytes (gzip 23903) em 17/12/2026 +15% ratchet; meta: reduzir"
+}

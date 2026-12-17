@@ -20,12 +20,14 @@
     "console-check": "node scripts/console-check.mjs",
     "dev": "vite",
     "fuzz": "node scripts/fuzz.mjs",
-    "lint": "node --check src/main.js && node --check src/lib/nr1.js && node --check scripts/console-check.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs",
+    "lint": "node --check src/main.js && node --check src/lib/nr1.js && node --check scripts/console-check.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs && node --check scripts/visual-regression.mjs && node --check scripts/performance-budget.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:mutation": "stryker run"
+    "test:mutation": "stryker run",
+    "visual-regression": "node scripts/visual-regression.mjs",
+    "performance-budget": "node scripts/performance-budget.mjs"
   },
   "type": "module",
   "version": "1.0.0",

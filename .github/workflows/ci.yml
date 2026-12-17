@@ -353,3 +353,16 @@ jobs:
         env:
           CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
         run: node scripts/console-check.mjs http://127.0.0.1:4173/
+
+      # Regressão visual + QA desktop/tablet/mobile (A85/A94): screenshot
+      # nos 3 viewports com diff contra baseline versionada; overflow,
+      # tela não montada ou console com mensagem reprovam.
+      - name: Regressão visual 3 viewports (A85/A94)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node scripts/visual-regression.mjs http://127.0.0.1:4173/
+
+      # Performance budget medido do build (A86): bytes bruto+gzip de
+      # dist/ contra o teto ratchet; estouro reprova.
+      - name: Performance budget (A86)
+        run: node scripts/performance-budget.mjs

@@ -36,3 +36,6 @@ section,article,.card,.cartao{border-radius:10px}
 button,.botao{border-radius:10px}
 header{border-bottom:4px solid #c2410c}
 table{display:block;max-width:100%;overflow-x:auto}
+
+.carregando{padding:2rem 1rem;text-align:center;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.carregando{animation:carregando-pulso 1.2s ease-in-out infinite alternate}@keyframes carregando-pulso{from{opacity:.45}to{opacity:1}}}
