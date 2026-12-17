@@ -362,6 +362,14 @@ jobs:
           CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
         run: node scripts/visual-regression.mjs http://127.0.0.1:4173/
 
+      - name: Screenshots atuais da regressão visual (revisão de baseline)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-actual
+          path: visual-actual
+          retention-days: 7
+
       # Performance budget medido do build (A86): bytes bruto+gzip de
       # dist/ contra o teto ratchet; estouro reprova.
       - name: Performance budget (A86)
