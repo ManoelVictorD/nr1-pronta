@@ -11,8 +11,13 @@ import { exportarEstado } from '../src/lib/nr1.js';
 const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
 
 beforeAll(async () => {
-  const corpo = html.match(/<body>([\s\S]*)<\/body>/)[1].replace(/<script[\s\S]*?<\/script>/g, '');
-  document.body.innerHTML = corpo;
+  // Sem sanitização por regex (CodeQL js/bad-tag-filter +
+  // js/incomplete-multi-character-sanitization, 17/12): o parser
+  // do DOM remove os elementos <script> de verdade, em qualquer
+  // caixa/forma, antes de montar o corpo real do index.html.
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script').forEach((s) => s.remove());
+  document.body.innerHTML = doc.body.innerHTML;
   // empresa sem respostas e sem plano: estados vazios
   localStorage.setItem('nr1-pronta-v1', exportarEstado([
     { id: 'demo-estados', nome: 'Empresa Estados Demo', respostas: [], plano: [] },

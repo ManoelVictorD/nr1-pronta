@@ -46,6 +46,8 @@ jobs:
 
       - name: Lint (node --check)
         run: npm run lint
+      - name: Typecheck (tsc checkJs, A107)
+        run: npm run typecheck
 
       - name: Testes (Vitest)
         run: npm test

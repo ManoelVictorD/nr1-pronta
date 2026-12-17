@@ -7,6 +7,7 @@
     "axe-core": "^4.14.1",
     "jsdom": "^27.4.0",
     "playwright-core": "^1.55.0",
+    "typescript": "5.9.3",
     "vite": "^6.4.6",
     "vitest": "^5.1.2"
   },
@@ -27,7 +28,8 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "visual-regression": "node scripts/visual-regression.mjs",
-    "performance-budget": "node scripts/performance-budget.mjs"
+    "performance-budget": "node scripts/performance-budget.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "type": "module",
   "version": "1.0.0",
