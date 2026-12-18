@@ -2,13 +2,18 @@ import { FATORES, PERGUNTAS, ESCALA, K_MIN, EMPRESAS_DEMO, SANCOES_SUSPENSAS_ATE
   resultadoEmpresa, gerarInventario, gerarPlano, resumoPlano, inventarioCSV, relatorioMarkdown,
   exportarAgregado, validarImportacao, validarEstado, exportarEstado, normalizarResposta,
   normalizarAcao, textoSeguro, diasEntre, STATUS_ACAO } from './lib/nr1.js';
+import { cifrarTexto, decifrarTexto, ehCifrado } from './lib/cofre.js';
 const CHAVE = 'nr1-pronta-v1';
 let empresas = carregar(); let atualId = empresas[0]?.id;
 function carregar() {
   try { const b = localStorage.getItem(CHAVE); if (b) { const v = validarEstado(JSON.parse(b)); if (v.ok && v.empresas.length) return v.empresas; } } catch { /* volta ao demo */ }
   return structuredClone(EMPRESAS_DEMO);
 }
-function salvar() { try { localStorage.setItem(CHAVE, exportarEstado(empresas)); } catch { /* segue em memória */ } }
+function salvar() {
+  void cifrarTexto(exportarEstado(empresas), 'cofre-nr1-pronta').then((cifrado) => {
+    try { localStorage.setItem(CHAVE, cifrado); } catch { /* segue em memória */ }
+  });
+}
 function atual() { return empresas.find((e) => e.id === atualId) ?? empresas[0]; }
 const app = document.getElementById('app');
 function el(tag, classe, texto) { const n = document.createElement(tag); if (classe) n.className = classe; if (texto !== undefined) n.textContent = texto; return n; }
@@ -211,3 +216,15 @@ function render() {
 window.addEventListener('hashchange', render);
 render();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+
+// Cofre (ESP-13): estado cifrado carrega async; legado migra.
+void (async () => {
+  try {
+    const bruto = localStorage.getItem(CHAVE);
+    if (bruto && ehCifrado(bruto)) {
+      const claro = await decifrarTexto(bruto, 'cofre-nr1-pronta');
+      const v = claro ? validarEstado(JSON.parse(claro)) : null;
+      if (v?.ok && v.empresas.length) { empresas = v.empresas; atualId = empresas[0]?.id; render(); }
+    } else if (bruto) salvar();
+  } catch { /* segue com o estado em memória */ }
+})();
