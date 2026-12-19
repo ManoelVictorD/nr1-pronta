@@ -1,41 +1,68 @@
 :root{--petroleo:#0E5E52;--petroleo-escuro:#083F37;--menta:#CDEBDD;--menta-suave:#EDF7F1;--areia:#FAF6EE;--ambar:#D97706;--texto:#14332D;--muted:#52736B;--borda:#CFE3D8;--ok:#15803D;--alerta:#B45309;--critico:#BE123C}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--areia);color:var(--texto);line-height:1.55}
-.topo{background:linear-gradient(120deg,var(--petroleo-escuro),var(--petroleo) 65%,#12836F);color:#fff}
-.interno{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.marca{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem}.marca small{display:block;font-weight:500;font-size:.75rem;opacity:.9}
-nav{display:flex;gap:16px;margin-left:auto}nav a{color:#fff;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-.selo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;font-size:.8rem}
+.faixa-campo{background:linear-gradient(120deg,var(--petroleo-escuro),var(--petroleo) 65%,#12836F);color:#fff}
+.faixa-campo-interna{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.marca-campo{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem}.marca-campo small{display:block;font-weight:500;font-size:.75rem;opacity:.9}
+.faixa-campo nav{display:flex;gap:16px;margin-left:auto}.faixa-campo nav a{color:#fff;text-decoration:none;font-weight:600}.faixa-campo nav a:hover{text-decoration:underline}
+.selo-sigilo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;font-size:.8rem}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
-.hero{background:linear-gradient(135deg,var(--menta-suave),#FFF4DE);border:1px solid var(--borda);border-radius:20px;padding:32px}
-.hero h1{margin:0 0 10px;font-size:2.1rem;line-height:1.15}.hero p{max-width:72ch}
-.aviso{background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:14px 18px;margin:18px 0}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
-.cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(8,63,55,.06);margin:16px 0}
-.cartao h3{margin-top:0}.numero{font-size:2.2rem;font-weight:800;color:var(--petroleo)}
+.cabeca-prancheta{background:linear-gradient(135deg,var(--menta-suave),#FFF4DE);border:1px solid var(--borda);border-radius:20px;padding:32px}
+.cabeca-prancheta h1{margin:0 0 10px;font-size:2.1rem;line-height:1.15}.cabeca-prancheta p{max-width:72ch}
+.alerta-campo{background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:14px 18px;margin:18px 0}
+.ficha-campo{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(8,63,55,.06);margin:16px 0}
+.ficha-campo h3{margin-top:0}.leitura-valor{font-size:2.2rem;font-weight:800;color:var(--petroleo)}
 label{font-weight:700;display:block;margin:14px 0 6px}select,input[type=text],input[type=date]{width:100%;padding:11px;border:1px solid var(--borda);border-radius:10px;font:inherit;background:#fff}
-.pergunta{background:var(--menta-suave);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:12px 0}
-.pergunta p{margin:10px 0 8px;font-weight:600}.dim{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
-.opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.fator-campo{background:var(--menta-suave);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:12px 0}
+.fator-campo p{margin:10px 0 8px;font-weight:600}.fator-nome{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+.escala-campo,.acoes-campo{display:flex;gap:8px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--petroleo);background:#fff;color:var(--petroleo-escuro);padding:8px 16px;font-weight:700}
 button[aria-pressed=true]{background:var(--petroleo);color:#fff}
-button.primario{background:var(--petroleo);color:#fff}button:hover{filter:brightness(1.06)}
+button.acao-campo{background:var(--petroleo);color:#fff}button:hover{filter:brightness(1.06)}
 :focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
 table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--borda);padding:10px;text-align:left;vertical-align:top}th{background:var(--menta-suave)}
-.setor{margin:18px 0}.suprimido{background:#FFF7ED;border:1px dashed var(--ambar);border-radius:10px;padding:12px 16px}
-.fase{border-left:5px solid var(--petroleo);background:#fff;border-radius:0 14px 14px 0;padding:16px 20px;margin:14px 0;border-top:1px solid var(--borda);border-right:1px solid var(--borda);border-bottom:1px solid var(--borda)}
-.rodape{border-top:1px solid var(--borda);padding:24px 20px;text-align:center;color:var(--muted)}
+.setor-campo{margin:18px 0}.sigilo-campo{background:#FFF7ED;border:1px dashed var(--ambar);border-radius:10px;padding:12px 16px}
+.acao-plano{border-left:5px solid var(--petroleo);background:#fff;border-radius:0 14px 14px 0;padding:16px 20px;margin:14px 0;border-top:1px solid var(--borda);border-right:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.rodape-campo{border-top:1px solid var(--borda);padding:24px 20px;text-align:center;color:var(--muted)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--petroleo-escuro);color:#fff;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
 #toast.visivel{opacity:1}.erro{color:var(--critico);font-weight:700}
 textarea{width:100%;min-height:120px;border:1px solid var(--borda);border-radius:10px;padding:12px;font:inherit}
-@media(max-width:640px){.hero{padding:22px}.hero h1{font-size:1.6rem}nav{margin-left:0}}
+@media(max-width:640px){.cabeca-prancheta{padding:22px}.cabeca-prancheta h1{font-size:1.6rem}.faixa-campo nav{margin-left:0}}
 
 /* Personalidade onda 3 (16/12/2026): capacete de segurança — direção própria, fora do esqueleto repetido. */
 body{background-image:repeating-linear-gradient(45deg,#c2410c10 0 10px,transparent 10px 20px)}
 h1,h2{font-family:inherit;letter-spacing:-.02em}
-section,article,.card,.cartao{border-radius:10px}
+section,article,.card,.ficha-campo{border-radius:10px}
 button,.botao{border-radius:10px}
 header{border-bottom:4px solid #c2410c}
 table{display:block;max-width:100%;overflow-x:auto}
 
 .carregando{padding:2rem 1rem;text-align:center;font-weight:600}
 @media (prefers-reduced-motion:no-preference){.carregando{animation:carregando-pulso 1.2s ease-in-out infinite alternate}@keyframes carregando-pulso{from{opacity:.45}to{opacity:1}}}
+
+/* Composição AUD-01 (19/12/2026): prancheta de campo do PGR, com trilho
+   lateral de etapas e leituras e fatores como fichas de inspeção. */
+.prancheta-campo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;
+  grid-template-areas:"cabeca trilho" "alerta trilho" "empresa trilho" "resultados resultados" "questionario questionario" "exportar exportar"}
+.cabeca-prancheta{grid-area:cabeca}
+.trilho-leituras{grid-area:trilho;position:sticky;top:18px;display:grid;gap:14px}
+.alerta-campo{grid-area:alerta;margin:0}
+.prancheta-campo>.ficha-campo:nth-of-type(2){grid-area:empresa}
+.prancheta-campo>.ficha-campo:nth-of-type(3){grid-area:resultados}
+.prancheta-campo>.ficha-campo:nth-of-type(4){grid-area:questionario}
+.prancheta-campo>.ficha-campo:nth-of-type(5){grid-area:exportar}
+.etapas-pgr{display:block;background:var(--petroleo-escuro);color:#fff;border-radius:14px;padding:18px}
+.trilho-titulo{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin:0 0 10px;color:var(--petroleo-escuro)}
+.etapas-pgr .trilho-titulo{color:#fcd34d}
+.etapas-lista{list-style:none;counter-reset:etapa;margin:0;padding:0;display:grid;gap:4px}
+.etapa-item{counter-increment:etapa}
+.etapa-link{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;font-weight:650;padding:9px 8px;border-radius:8px}
+.etapa-link::before{content:counter(etapa);display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:2px solid var(--menta);border-radius:50%;font-size:.85rem}
+.etapa-link:hover{background:rgba(255,255,255,.12)}
+.leitura-trilho{background:#fff;border:1px solid var(--borda);border-left:6px solid var(--petroleo);border-radius:10px;padding:16px 18px;box-shadow:0 2px 10px rgba(8,63,55,.06)}
+.leitura-trilho h3{margin:0;font-size:.92rem}
+.leitura-trilho p{margin:.4em 0 0;color:var(--muted);font-size:.92rem}
+.fator-campo{border:1px solid var(--borda);min-width:0}
+.fator-nome{float:left;width:100%;padding:0;margin-bottom:6px}
+.fator-campo p{clear:both}
+@media(max-width:900px){.prancheta-campo{grid-template-columns:1fr;grid-template-areas:"cabeca" "trilho" "alerta" "empresa" "resultados" "questionario" "exportar"}
+.trilho-leituras{position:static}.etapas-lista{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}

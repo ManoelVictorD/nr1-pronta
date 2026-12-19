@@ -48,3 +48,23 @@ Correção das classes `wf-codeql-linguagens` e `gh-workflows-ativos` da auditor
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+## Auditoria especializada 2026-12-19: AUD-01 design e personalidade
+
+A captura ao vivo das Pages e a assinatura de layout apontaram par
+semelhante com `idade-pronta`: semelhança 0,821, acima do limiar de
+0,80. Esqueleto repetido com troca de paleta e texto reprova no AUD-01,
+então a composição da primeira tela foi diferenciada a partir da
+metáfora do domínio: a tela virou uma prancheta de campo do PGR: trilho lateral fixo com o roteiro numerado das etapas e as leituras de campo empilhadas (média, setores e suspensão das sanções saíram da faixa de cartões), e cada fator do questionário virou ficha de inspeção com fieldset e legenda próprios. Conteúdo, funcionalidade e
+identidade foram preservados e refinados.
+
+Re-verificação com a mesma extração de assinatura (`geo.assinatura`) e o
+mesmo cálculo de semelhança: 0,821 antes e 0,151 depois
+contra `idade-pronta`, e semelhança máxima de 0,151 (o próprio par) contra o
+conjunto das 119 Pages, sem par novo a partir de 0,80. Evidência:
+screenshots de 1440, 768 e 390 olhados com rubrica de composição,
+hierarquia, sobreposição, corte e overflow; axe sem violação critical ou serious nos 3 tamanhos (resta 1 heading-order moderate preexistente), console zero e overflow zero em 1440, 768 e 390; suíte vitest completa com 62 testes verdes e regressão visual do repo nos 3 tamanhos com diff zero contra as baselines atualizadas após revisão dos screenshots.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Composição própria do domínio, semelhança com o par de 0,821 para 0,151 e máxima de 0,151 (o próprio par) no conjunto, screenshots olhados nos 3 tamanhos. |
