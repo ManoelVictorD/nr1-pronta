@@ -6,6 +6,10 @@
 
 **Demo:** https://manoelvictord.github.io/nr1-pronta/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Desde **26/05/2026** a NR-1 (Portaria MTE nº 1.419/2024) obriga identificar, avaliar e controlar **fatores de risco psicossociais** relacionados ao trabalho no Programa de Gerenciamento de Riscos (PGR). O STF (ADPF 1316) suspendeu só as **sanções** de cinco itens — 90 dias em 25/06/2026, prorrogados por mais 90 em 24/09/2026 — e esse prazo vence **por volta de 23/12/2026**. A obrigação nunca foi suspensa: a fiscalização pode verificar o PGR e as ações trabalhistas seguem. A PME sem SESMT próprio não sabe por onde começar, e o que existe é software pago por crédito/mensalidade. O NR1 Pronta é o começo gratuito, aberto e anônimo por desenho.
