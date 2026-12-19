@@ -68,3 +68,24 @@ hierarquia, sobreposição, corte e overflow; axe sem violação critical ou ser
 | Auditor | Veredito | Evidência |
 |---|---|---|
 | AUD-01 Design/personalidade | PASSA | Composição própria do domínio, semelhança com o par de 0,821 para 0,151 e máxima de 0,151 (o próprio par) no conjunto, screenshots olhados nos 3 tamanhos. |
+
+## Onda H2 — fechamento auditoria 2026-12-19
+
+Causa do CI vermelho no HEAD `7eaf3c3`: regressao visual divergiu
+24,68%/23,18%/48,68% da baseline com overflow mobile de 6px. Causa
+raiz reproduzida localmente com os mesmos numeros: baseline gravada
+com a fonte local (Noto Sans) e runner com DejaVu Sans, sem fonte
+deterministica no harness; o overflow era real na fonte larga
+(coluna `1fr` com minimo de conteudo). Correcao: harness com fonte
+deterministica DejaVu Sans (padrao dos repos irmaos), coluna mobile
+`minmax(0,1fr)`, baselines regravadas apos revisao visual dos
+screenshots e diff 0,00% com overflow 0 nos 3 viewports; limiar de
+3% inalterado.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Screenshots desktop/mobile olhados; composicao prancheta preservada |
+| AUD-03 UX/responsivo | PASSA | Overflow 0px e diff 0,00% nos 3 viewports apos a correcao |
+| AUD-09 Cetico | PASSA | Numeros do CI reproduzidos local antes da correcao; gate nao enfraquecido |
+
+AUD PASSA — Onda H2, 2026-12-19.

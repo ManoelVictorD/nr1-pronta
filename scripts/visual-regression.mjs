@@ -161,7 +161,10 @@ try {
     page.on('console', (m) => mensagens.push(`${m.type()}: ${m.text()}`));
     page.on('pageerror', (e) => mensagens.push(`pageerror: ${e}`));
     await page.goto(url, { waitUntil: 'load', timeout: 30000 });
-    await page.addStyleTag({ content: '*{animation:none!important;transition:none!important;scroll-behavior:auto!important}' });
+    // Fonte deterministica no harness (padrao dos repos irmaos): sem isso
+    // a baseline local (Noto Sans) diverge do runner (DejaVu Sans) em
+    // 24-48% dos blocos e o overflow mobile so aparece no CI (H2 19/12).
+    await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;caret-color:transparent!important;font-family:'DejaVu Sans',sans-serif!important}html{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}" });
     await page.waitForTimeout(700);
     const qa = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,

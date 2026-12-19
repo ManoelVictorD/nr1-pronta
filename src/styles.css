@@ -64,5 +64,5 @@ table{display:block;max-width:100%;overflow-x:auto}
 .fator-campo{border:1px solid var(--borda);min-width:0}
 .fator-nome{float:left;width:100%;padding:0;margin-bottom:6px}
 .fator-campo p{clear:both}
-@media(max-width:900px){.prancheta-campo{grid-template-columns:1fr;grid-template-areas:"cabeca" "trilho" "alerta" "empresa" "resultados" "questionario" "exportar"}
-.trilho-leituras{position:static}.etapas-lista{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:900px){.prancheta-campo{grid-template-columns:minmax(0,1fr);grid-template-areas:"cabeca" "trilho" "alerta" "empresa" "resultados" "questionario" "exportar"}
+.trilho-leituras{position:static}.etapas-lista{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}}
