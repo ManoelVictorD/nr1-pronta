@@ -221,6 +221,7 @@ function paginaFontes() {
 }
 function render() {
   const rota = location.hash || '#/';
+  if (rota === '#app') return; // skip link: so move o foco, nao e rota
   if (rota.startsWith('#/inventario')) paginaInventario();
   else if (rota.startsWith('#/plano')) paginaPlano();
   else if (rota.startsWith('#/fontes')) paginaFontes();
