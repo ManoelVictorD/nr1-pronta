@@ -94,10 +94,10 @@ try {
     await page.locator('button[data-pergunta="carga1"][data-valor="4"]').click();
     await page.waitForTimeout(500);
     const score = await page.getByText('Resultado por setor').count();
-    await page.getByRole('link', { name: 'Inventário' }).click();
+    await page.getByRole('link', { name: 'Inventário', exact: true }).click();
     await page.waitForTimeout(700);
     const plano = await page.getByText('Inventário de riscos psicossociais').count();
-    await page.getByRole('link', { name: 'Fontes e limites' }).click();
+    await page.getByRole('link', { name: 'Fontes e limites', exact: true }).click();
     await page.waitForTimeout(700);
     const fontes = await page.getByText('Fontes e limites honestos').count();
     if (score === 0 || plano === 0 || fontes === 0) {
