@@ -16,6 +16,10 @@ const cfg = JSON.parse(readFileSync(join(raiz, 'scripts', 'performance-budget.js
 function arquivos(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = join(dir, e.name);
+    // screenshots/ do manifest (A125) só é buscada pela tela de
+    // instalação do PWA, nunca no carregamento: fora do orçamento de
+    // runtime, que continua com o mesmo teto medido.
+    if (e.isDirectory() && e.name === 'screenshots') return [];
     return e.isDirectory() ? arquivos(p) : [p];
   });
 }
