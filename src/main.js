@@ -24,9 +24,9 @@ const fmt = (iso) => (iso ? iso.split('-').reverse().join('/') : 'a definir');
 const num = (x) => String(x).replace('.', ',');
 
 function tabelaRolavel(tab, rotulo, classe) {
-  const wrap = el('div', 'tabela-rolagem' + (classe ? ' ' + classe : ''));
-  wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', rotulo);
-  wrap.append(tab); return wrap;
+  const w = el('div', 'tab-rol' + (classe ? ' ' + classe : ''));
+  w.tabIndex = 0; w.role = 'region'; w.ariaLabel = rotulo;
+  w.append(tab); return w;
 }
 function cabecalhoEmpresa() {
   const wrap = el('section', 'ficha-campo');
@@ -95,7 +95,7 @@ function resultadosPorSetor() {
         tr.append(el('td', null, f.nome), el('td', null, num(f.media)), el('td', null, f.classe));
         tab.append(tr);
       }
-      box.append(tabelaRolavel(tab, 'Resultado por fator de risco psicossocial'));
+      box.append(tabelaRolavel(tab, 'Resultado por fator de risco'));
     }
     sec.append(box);
   }
@@ -178,7 +178,7 @@ function paginaInventario() {
         el('td', null, `${l.probabilidade} × ${l.gravidade}`), el('td', null, `${l.nivel} (${l.classe})`), el('td', null, l.medidaSugerida));
       tab.append(tr);
     }
-    sec.append(tabelaRolavel(tab, 'Inventário de riscos psicossociais', 'tabela-inventario'));
+    sec.append(tabelaRolavel(tab, 'Inventário de riscos', 'tab-inv'));
   }
   const btn = el('button', 'acao-campo', 'Gerar plano de ação a partir do inventário');
   btn.addEventListener('click', () => { e.plano = gerarPlano(inv, hoje()); salvar(); location.hash = '#/plano'; toast('Plano gerado — defina responsável e prazo de cada ação.'); });

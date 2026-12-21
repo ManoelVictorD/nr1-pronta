@@ -1,16 +1,6 @@
-// Service worker do NR1 Pronta (baseline A29).
-//
-// Cacheia SÓ o shell do app e os assets públicos versionados (o nome do
-// cache muda a cada versão). NUNCA cacheia dado de verificação,
-// resposta de API — não há API, e o armazenamento local é o único
-// lugar onde dado do usuário vive. Não há rota autenticada nem dado por
-// usuário no Cache Storage: abrir o app em outro aparelho nunca mostra
-// verificação de ninguém.
-//
-// Estratégia: cache-first com revalidação em segundo plano para o shell;
-// network-only para todo o resto. Atualização: o worker novo assume na
-// próxima visita (skipWaiting + clients.claim) — o PWA instalado nunca
-// fica preso em build velho.
+// Service worker do NR1 Pronta (A29): cacheia só o shell e assets
+// públicos; nunca dado do usuário (vive só no armazenamento local).
+// Cache-first com revalidação p/ o shell; network-only p/ o resto.
 
 const CACHE_NAME = 'nr1-pronta-v2';
 // Só caminhos ESTÁVEIS entram no precache: o bundle JS/CSS tem hash no
