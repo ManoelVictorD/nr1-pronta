@@ -10,6 +10,9 @@ describe("overflow horizontal em 320px (nav e tabela)", () => {
     expect(css).toMatch(/\.faixa-campo nav\{[^}]*flex-wrap:wrap/);
     expect(css).toMatch(/\.faixa-campo nav\{[^}]*min-width:0/);
   });
+  it("main reserva altura para o rodape nao saltar (CLS AUD-04)", () => {
+    expect(css).toMatch(/main\{[^}]*min-height:100svh/);
+  });
   it("tabela nao usa display:block e fica em regiao rolavel focavel nomeada", () => {
     expect(css).not.toContain("table{display:block");
     expect(css).toContain(".tabela-rolagem{overflow-x:auto;max-width:100%}");

@@ -111,3 +111,13 @@ Suíte local: vitest 69/69 testes verdes.
 | AUD-07 Full-stack/integração | PASSA (mantido) | Fluxo principal renderizado nas cinco larguras; suíte local verde. |
 | AUD-08 Arsenal/referências aplicadas | PASSA (mantido) | Cadeia referência→decisão→evidência já registrada neste documento e em `docs/DESIGN.md`; sem alteração nesta frente. |
 | AUD-09 Cético independente | PASSA (mantido) | Segunda verificação: medição renderizada pós-correção confere o erro nomeado zerado; nenhum PASSA novo sem evidência nesta seção. |
+
+### Adendo AUD-04 CLS (2026-12-21, mesma passada)
+
+CLS interceptado desktop 0,118. Medido local servindo a interface
+antes da correção: desktop 0,118, tablet 0,127, mobile 0,243 (rodapé
+saltando quando o app monta após o estado carregando). Correção:
+`main` com `min-height:100svh` reservando altura. CLS local
+pós-correção registrado no relatório da frente; regressão em
+`tests/overflow-nav-tabela-320.test.js`. AUD-04 PASSA pós-correção
+neste item; demais vereditos mantidos.

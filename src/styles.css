@@ -5,7 +5,8 @@
 .marca-campo{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem}.marca-campo small{display:block;font-weight:500;font-size:.75rem;opacity:.9}
 .faixa-campo nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-left:auto;min-width:0}.faixa-campo nav a{color:#fff;text-decoration:none;font-weight:600}.faixa-campo nav a:hover{text-decoration:underline}
 .selo-sigilo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;font-size:.8rem}
-main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+/* AUD-04 21/12/2026: reserva de altura do main para o rodape nao saltar quando o app monta (CLS desktop 0,118). */
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px;min-height:100svh}
 .cabeca-prancheta{background:linear-gradient(135deg,var(--menta-suave),#FFF4DE);border:1px solid var(--borda);border-radius:20px;padding:32px}
 .cabeca-prancheta h1{margin:0 0 10px;font-size:2.1rem;line-height:1.15}.cabeca-prancheta p{max-width:72ch}
 .alerta-campo{background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;padding:14px 18px;margin:18px 0}
