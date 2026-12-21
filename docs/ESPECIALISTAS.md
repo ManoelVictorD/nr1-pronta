@@ -68,3 +68,13 @@ Correção das classes `wf-codeql-linguagens` e `gh-workflows-ativos` da auditor
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+## Adendo varredura semanal 2026-12-21 — ESP-15/ESP-16 reexercitados
+
+Vereditos ESP-15/ESP-16 acima estavam amarrados a base antiga; foram
+reexercitados no HEAD remoto `2f18f44aa52dbd0087a7e7256bbdab8ea4106413`
+(relido antes da edição, snapshot sincronizado): axe-core 0 violações
+(`tests/profundidade.test.js`), budget medido dist 52.977 bytes
+(gzip 25.924) contra teto 53.366 (gzip 27.488) com rc=0, suíte
+70/70. ESP-15 PASSA e ESP-16 PASSA neste HEAD; detalhe em
+`docs/AUDITORIA-ESPECIALIZADA.md` (seção varredura semanal 2026-12-21).

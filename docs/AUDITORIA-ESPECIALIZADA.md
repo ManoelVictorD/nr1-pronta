@@ -121,3 +121,31 @@ saltando quando o app monta após o estado carregando). Correção:
 pós-correção registrado no relatório da frente; regressão em
 `tests/overflow-nav-tabela-320.test.js`. AUD-04 PASSA pós-correção
 neste item; demais vereditos mantidos.
+
+## Varredura semanal 2026-12-21 — auditor a11y/performance reexercitado no HEAD
+
+Motivo: veredito AUD-04/ESP-15/ESP-16 estava defasado (base antiga e
+"mantido" na frente C, que corrigiu overflow 320px e CLS sem
+reexercitar axe/budget). HEAD remoto relido antes da edição:
+`2f18f44aa52dbd0087a7e7256bbdab8ea4106413`, snapshot sincronizado
+(local = remoto, árvore limpa). Exercício real executado neste HEAD,
+não menção:
+
+- axe-core real (jsdom, `tests/profundidade.test.js`, regra
+  color-contrast desligada porque jsdom não computa layout/cor):
+  0 violações, `lang=pt-BR` conferido. Contraste/layout seguem
+  cobertos pela verificação renderizada da frente C (320–1440px,
+  overflow 0, CLS pós-correção registrado no adendo acima).
+- Budget de performance medido (`npm run build` +
+  `node scripts/performance-budget.mjs`, reprova acima do teto):
+  dist 52.977 bytes (gzip 25.924) contra teto 53.366 (gzip 27.488),
+  rc=0. Margem estreita (99,3% do teto bruto): ratchet não afrouxado;
+  crescimento novo exige redução compensatória, nunca teto maior.
+- Suíte completa vitest: 70/70 testes verdes (6 arquivos).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-04 Acessibilidade/performance | PASSA (reexercitado 2026-12-21) | axe 0 violações + budget medido dentro do teto + CLS da frente C, tudo no HEAD `2f18f44` |
+| ESP-15 Performance | PASSA | budget executável que reprova, números acima |
+| ESP-16 Acessibilidade | PASSA | axe executável 0 violações no HEAD; teclado/foco da frente C mantidos |
+| AUD-09 Cético | PASSA | Números reproduzidos localmente neste HEAD; nenhum gate enfraquecido, teto inalterado |
