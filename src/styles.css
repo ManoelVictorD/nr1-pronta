@@ -3,7 +3,7 @@
 .faixa-campo{background:linear-gradient(120deg,var(--petroleo-escuro),var(--petroleo) 65%,#12836F);color:#fff}
 .faixa-campo-interna{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .marca-campo{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem}.marca-campo small{display:block;font-weight:500;font-size:.75rem;opacity:.9}
-.faixa-campo nav{display:flex;gap:16px;margin-left:auto}.faixa-campo nav a{color:#fff;text-decoration:none;font-weight:600}.faixa-campo nav a:hover{text-decoration:underline}
+.faixa-campo nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-left:auto;min-width:0}.faixa-campo nav a{color:#fff;text-decoration:none;font-weight:600}.faixa-campo nav a:hover{text-decoration:underline}
 .selo-sigilo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;font-size:.8rem}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
 .cabeca-prancheta{background:linear-gradient(135deg,var(--menta-suave),#FFF4DE);border:1px solid var(--borda);border-radius:20px;padding:32px}
@@ -34,7 +34,12 @@ h1,h2{font-family:inherit;letter-spacing:-.02em}
 section,article,.card,.ficha-campo{border-radius:10px}
 button,.botao{border-radius:10px}
 header{border-bottom:4px solid #c2410c}
-table{display:block;max-width:100%;overflow-x:auto}
+/* AUD-02 21/12/2026: tabela em regiao rolavel focavel; display:block na tabela vazava a linha (tr ate 330px em 320px). */
+.tabela-rolagem{overflow-x:auto;max-width:100%}
+.tabela-rolagem:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.tabela-inventario table{min-width:36rem}
+th,td{overflow-wrap:anywhere}
+@media(max-width:480px){th,td{padding:8px 6px}}
 
 .carregando{padding:2rem 1rem;text-align:center;font-weight:600}
 @media (prefers-reduced-motion:no-preference){.carregando{animation:carregando-pulso 1.2s ease-in-out infinite alternate}@keyframes carregando-pulso{from{opacity:.45}to{opacity:1}}}

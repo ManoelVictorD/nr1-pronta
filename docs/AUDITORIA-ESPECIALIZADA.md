@@ -89,3 +89,25 @@ screenshots e diff 0,00% com overflow 0 nos 3 viewports; limiar de
 | AUD-09 Cetico | PASSA | Numeros do CI reproduzidos local antes da correcao; gate nao enfraquecido |
 
 AUD PASSA — Onda H2, 2026-12-19.
+
+## Auditoria especializada 2026-12-21 05:30 -03 — Frente C (AUD-02 layout visual / A149)
+
+Erro medido ao vivo nas Pages em 320px: overflow horizontal de 19px; nav principal até 339px (flex sem quebra) e linha da tabela até 330px (table com display:block vazando o conteúdo mínimo das colunas).
+Correção de raiz na mesma passada: nav com flex-wrap e min-width:0; tabelas de resultado e inventário dentro de região rolável focável e nomeada (tabindex=0, role=region, aria-label), removido o display:block da tabela, células com overflow-wrap:anywhere e padding reduzido até 480px, inventário com largura mínima dentro da região.
+Regressão nomeada pelo erro: `tests/overflow-nav-tabela-320.test.js`.
+Verificação renderizada local pós-correção (build local, larguras
+320/390/768/1024/1440): overflow horizontal 0px nas cinco larguras,
+console sem erro novo, captura de 320px olhada como espectador.
+Suíte local: vitest 69/69 testes verdes.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA (mantido) | Sem mudança de identidade nesta correção; veredito mantido da última ocorrência registrada e da base de 2026-12-21 04:40, sem reauditoria nesta frente. |
+| AUD-02 Layout visual | PASSA (pós-correção) | Overflow em 320px zerado na verificação renderizada local nas cinco larguras, captura de 320px olhada; correção de raiz descrita acima, sem corte de conteúdo. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Responsividade em 320px restabelecida pela correção; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-04 Acessibilidade/performance visual | PASSA (mantido) | Região rolável focável e nomeada quando aplicável; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-05 Front-end/console | PASSA (mantido) | Console sem erro novo nas cinco larguras; suíte local verde. |
+| AUD-06 Back-end/API/dados/segurança | PASSA (mantido) | Sem mudança de contrato, dado ou superfície de segurança; veredito mantido da última ocorrência/base 04:40. |
+| AUD-07 Full-stack/integração | PASSA (mantido) | Fluxo principal renderizado nas cinco larguras; suíte local verde. |
+| AUD-08 Arsenal/referências aplicadas | PASSA (mantido) | Cadeia referência→decisão→evidência já registrada neste documento e em `docs/DESIGN.md`; sem alteração nesta frente. |
+| AUD-09 Cético independente | PASSA (mantido) | Segunda verificação: medição renderizada pós-correção confere o erro nomeado zerado; nenhum PASSA novo sem evidência nesta seção. |
