@@ -4,3 +4,41 @@
 :root{color-scheme:light dark}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Cores forcadas (ESP-16): faixa de risco, etapa atual, selo de sigilo e erro nao dependem so da cor da prancheta; faixa ganha borda e peso, etapa atual vira Highlight. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input[type="button"], input[type="submit"] {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link, .pular { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .card, .ficha-campo, .prancheta-campo, .setor-campo { background: Canvas;
+    color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .botao { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; }
+  .etapa-link[aria-current="step"], .etapa-item[aria-current="step"] {
+    background: Highlight; color: HighlightText;
+    border: 2px solid Highlight; font-weight: bold; }
+  .faixa-campo, .alerta-campo { border: 2px solid Highlight;
+    font-weight: bold; }
+  .erro { border: 2px solid Highlight; font-weight: bold;
+    text-decoration: underline; }
+  .carregando { border: 1px dashed GrayText; }
+  .selo-sigilo, .sigilo-campo, .marca-campo { border: 1px solid CanvasText; }
+  .leitura-trilho, .trilho-leituras { background: Canvas;
+    border: 1px solid CanvasText; }
+  .leitura-valor { font-weight: bold; }
+  .acao-campo input, .acao-campo select, .escala-campo input {
+    background: Field; color: FieldText; border: 1px solid ButtonText; }
+  th, td { border: 1px solid CanvasText; }
+}

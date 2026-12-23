@@ -47,7 +47,11 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-Elevação 16/12/2026: coverage lib 97/87/100/100 com threshold 95/85/95/95, mutação Stryker no núcleo (break 70), CSV/markdown injection e datas estritas corrigidos. GAPs restantes nomeados: Pentest, Dispositivo, Responsivo, i18n.
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23; ver seção abaixo).
+
+## Elevação 16/12/2026
+
+Coverage lib 97/87/100/100 com threshold 95/85/95/95, mutação Stryker no núcleo (break 70), CSV/markdown injection e datas estritas corrigidos. GAPs restantes nomeados: Pentest, Dispositivo, Responsivo, i18n.
 
 Correção auditoria quíntupla 17/12/2026 (frente D): regressão visual real
 `scripts/visual-regression.mjs` (screenshot desktop 1440x900 + tablet
@@ -62,3 +66,7 @@ recuperação). Screenshots dos 3 viewports olhados: sem sobreposição/corte.
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
 Linhas GAP fechadas nesta passada: 5 (4 com teste novo executando no CI, 1 com evidência real já existente citada na linha, 0 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
+
+## Resolução ESP-14 QA — 2026-12-23 (resolução integral, frente H)
+
+Linhas GAP fechadas nesta passada: 4 (4 com teste novo executando no CI em tests/resolucao-23-12.test.js, 0 com evidência real já existente citada na linha, 0 N/A justificado por superfície inexistente). Camadas provadas de novo nesta data: Pentest, Dispositivo, Responsivo e i18n. As menções a lacuna nas seções datadas anteriores são registro histórico superado pela resolução ESP-14 de 21/12/2026 e por esta prova de 23/12/2026; as linhas da tabela acima são o estado vigente. Nenhuma linha virou evidência sem teste executando ou artefato/job citado. Na mesma passada, forced-colors real (ESP-16) entrou na folha de acessibilidade ligada pela página, com cores de sistema, borda, padrão de linha, peso e foco visível nos seletores reais de estado, e o RUNBOOK de operação (ESP-20) foi criado em docs/RUNBOOK.md a partir do README, dos workflows, de docs/SLO.md e de docs/ROLLBACK.md.
