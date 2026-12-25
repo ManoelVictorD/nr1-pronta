@@ -84,9 +84,9 @@ function resultadosPorSetor() {
   for (const s of r.setores) {
     const box = el('div', 'setor-campo');
     if (s.suprimido) {
-      box.append(el('h3', null, s.setor), el('p', 'sigilo-campo', `Resultado suprimido: grupo com menos de ${K_MIN} respostas. Colete mais respostas para liberar — sem expor ninguém.`));
+      box.append(el('h3', null, s.setor), el('p', 'sigilo-campo', `Resultado suprimido: grupo com menos de ${K_MIN} respostas. Colete mais respostas para liberar, sem expor ninguém.`));
     } else {
-      box.append(el('h3', null, `${s.setor} — ${s.n} respostas · média ${num(s.mediaGeral)}/5 (${s.classeGeral})`));
+      box.append(el('h3', null, `${s.setor}, ${s.n} respostas · média ${num(s.mediaGeral)}/5 (${s.classeGeral})`));
       const tab = el('table'); const thead = el('tr');
       for (const h of ['Fator de risco psicossocial', 'Média', 'Classe']) thead.append(el('th', null, h));
       tab.append(thead);
@@ -135,7 +135,7 @@ function questionario() {
 function exportarImportar() {
   const e = atual();
   const sec = el('section', 'ficha-campo'); sec.append(el('h2', null, 'Exportar e importar (só agregado k ≥ 5)'));
-  sec.append(el('p', null, 'O arquivo exportado leva só médias de grupos com 5+ respostas e o plano — nunca resposta individual nem setor suprimido.'));
+  sec.append(el('p', null, 'O arquivo exportado leva só médias de grupos com 5+ respostas e o plano, nunca resposta individual nem setor suprimido.'));
   const botoes = el('div', 'acoes-campo');
   const b1 = el('button', 'acao-campo', 'Relatório para o PGR (Markdown)');
   b1.addEventListener('click', () => baixar('nr1-pronta-relatorio.md', relatorioMarkdown(e.nome, e.respostas, e.plano, hoje()), 'text/markdown'));
@@ -157,8 +157,8 @@ function exportarImportar() {
 function paginaDiagnostico() {
   const hero = el('section', 'cabeca-prancheta');
   hero.append(el('h1', null, 'Risco psicossocial no PGR, sem expor ninguém'));
-  hero.append(el('p', null, 'Desde 26/05/2026 a NR-1 (Portaria MTE nº 1.419/2024) obriga identificar, avaliar e controlar fatores de risco psicossociais no Programa de Gerenciamento de Riscos. A suspensão das sanções (STF, ADPF 1316) vence por volta de 23/12/2026 — a obrigação nunca foi suspensa. O NR1 Pronta organiza o começo: diagnóstico anônimo por setor (k ≥ 5), inventário de riscos e plano de ação com responsável e prazo. Gratuito, em pt-BR, tudo neste aparelho.'));
-  const aviso = el('div', 'alerta-campo', 'Aviso: ferramenta de organização do processo — não substitui o profissional de SST nem é parecer jurídico. Nunca informe nome ou dado pessoal de trabalhador aqui.');
+  hero.append(el('p', null, 'Desde 26/05/2026 a NR-1 (Portaria MTE nº 1.419/2024) obriga identificar, avaliar e controlar fatores de risco psicossociais no Programa de Gerenciamento de Riscos. A suspensão das sanções (STF, ADPF 1316) vence por volta de 23/12/2026, a obrigação nunca foi suspensa. O NR1 Pronta organiza o começo: diagnóstico anônimo por setor (k ≥ 5), inventário de riscos e plano de ação com responsável e prazo. Gratuito, em pt-BR, tudo neste aparelho.'));
+  const aviso = el('div', 'alerta-campo', 'Aviso: ferramenta de organização do processo, não substitui o profissional de SST nem é parecer jurídico. Nunca informe nome ou dado pessoal de trabalhador aqui.');
   const prancheta = el('div', 'prancheta-campo');
   prancheta.append(hero, resumo(), aviso, cabecalhoEmpresa(), resultadosPorSetor(), questionario(), exportarImportar());
   app.replaceChildren(prancheta);
@@ -167,7 +167,7 @@ function paginaInventario() {
   const e = atual(); const inv = gerarInventario(e.respostas);
   const sec = el('section', 'ficha-campo'); sec.append(el('h1', null, 'Inventário de riscos psicossociais (para o PGR)'));
   sec.append(el('p', null, `Empresa: ${e.nome}. Só fatores moderados ou acima, só de setores com k ≥ ${K_MIN}. Nível = probabilidade (da média de exposição) × gravidade.`));
-  if (!inv.length) sec.append(el('p', null, 'Nenhum fator moderado ou acima nos setores visíveis — ou ainda faltam respostas para liberar os grupos.'));
+  if (!inv.length) sec.append(el('p', null, 'Nenhum fator moderado ou acima nos setores visíveis, ou ainda faltam respostas para liberar os grupos.'));
   else {
     const tab = el('table'); const thead = el('tr');
     for (const h of ['Setor', 'Fator', 'Média', 'P × G', 'Nível', 'Medida sugerida']) thead.append(el('th', null, h));
@@ -181,7 +181,7 @@ function paginaInventario() {
     sec.append(tabelaRolavel(tab, 'Inventário de riscos', 'tab-inv'));
   }
   const btn = el('button', 'acao-campo', 'Gerar plano de ação a partir do inventário');
-  btn.addEventListener('click', () => { e.plano = gerarPlano(inv, hoje()); salvar(); location.hash = '#/plano'; toast('Plano gerado — defina responsável e prazo de cada ação.'); });
+  btn.addEventListener('click', () => { e.plano = gerarPlano(inv, hoje()); salvar(); location.hash = '#/plano'; toast('Plano gerado, defina responsável e prazo de cada ação.'); });
   const p = el('p'); p.append(btn); sec.append(p);
   app.replaceChildren(sec);
 }
@@ -193,7 +193,7 @@ function paginaPlano() {
   const nomes = { pendente: 'Pendente', 'em-andamento': 'Em andamento', concluida: 'Concluída' };
   e.plano.forEach((a, idx) => {
     const box = el('div', 'acao-plano');
-    box.append(el('h3', null, `${a.setor} — ${a.fatorNome} (${a.classe})`), el('p', null, a.acao));
+    box.append(el('h3', null, `${a.setor}, ${a.fatorNome} (${a.classe})`), el('p', null, a.acao));
     const campo = (rotulo, tipo, valor, chave, max) => {
       const lab = el('label', null, rotulo); lab.htmlFor = `${chave}-${idx}`; box.append(lab);
       const inp = el('input'); inp.type = tipo; inp.id = `${chave}-${idx}`; if (max) inp.maxLength = max; inp.value = valor;
@@ -215,10 +215,10 @@ function paginaPlano() {
 function paginaFontes() {
   const sec = el('section', 'ficha-campo'); sec.append(el('h1', null, 'Fontes e limites honestos'));
   const itens = [
-    'Portaria MTE nº 1.419/2024 — nova redação do capítulo 1.5 da NR-1: fatores de risco psicossociais relacionados ao trabalho entram no gerenciamento de riscos ocupacionais (PGR), com vigência desde 26/05/2026.',
-    'STF, ADPF 1316 — suspensão apenas das sanções de cinco itens: 90 dias em 25/06/2026, prorrogados por mais 90 em 24/09/2026; o prazo vence por volta de 23/12/2026. A obrigação nunca foi suspensa; a fiscalização pode verificar o PGR e ações trabalhistas seguem.',
-    'LGPD (Lei nº 13.709/2018) — desenho anônimo: sem identificador, sem texto livre, resultado só agregado em grupo de 5+ (k ≥ 5), média geral suprimida com setor pequeno, exportação só agregada e importação revalidando o k.',
-    'A verificar: guia oficial do MTE sobre riscos psicossociais e o texto vigente da NR-1 antes de fechar o PGR — este app não reproduz a norma inteira nem a substitui.',
+    'Portaria MTE nº 1.419/2024, nova redação do capítulo 1.5 da NR-1: fatores de risco psicossociais relacionados ao trabalho entram no gerenciamento de riscos ocupacionais (PGR), com vigência desde 26/05/2026.',
+    'STF, ADPF 1316, suspensão apenas das sanções de cinco itens: 90 dias em 25/06/2026, prorrogados por mais 90 em 24/09/2026; o prazo vence por volta de 23/12/2026. A obrigação nunca foi suspensa; a fiscalização pode verificar o PGR e ações trabalhistas seguem.',
+    'LGPD (Lei nº 13.709/2018), desenho anônimo: sem identificador, sem texto livre, resultado só agregado em grupo de 5+ (k ≥ 5), média geral suprimida com setor pequeno, exportação só agregada e importação revalidando o k.',
+    'A verificar: guia oficial do MTE sobre riscos psicossociais e o texto vigente da NR-1 antes de fechar o PGR, este app não reproduz a norma inteira nem a substitui.',
     'Limites: questionário de triagem organizacional (não é instrumento clínico nem diagnóstico de pessoa); médias e matriz são heurística de priorização; contas são demo local, sem servidor nem sincronização; não substitui o profissional de SST.',
   ];
   const ul = el('ul'); for (const i of itens) ul.append(el('li', null, i)); sec.append(ul);

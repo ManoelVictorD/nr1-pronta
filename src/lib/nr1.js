@@ -44,7 +44,7 @@ export const FATORES = [
   { id: 'ambiente', nome: 'Condições do ambiente de trabalho', gravidade: 2,
     perguntas: ['Ruído, calor, iluminação ou posto de trabalho atrapalham a concentração.', 'Faltam equipamentos ou manutenção para trabalhar com segurança.'],
     medida: 'Corrigir condições físicas (ergonomia, ruído, temperatura) e manutenção preventiva.' },
-  { id: 'equilibrio', nome: 'Equilíbrio trabalho–vida pessoal', gravidade: 3,
+  { id: 'equilibrio', nome: 'Equilíbrio trabalho a vida pessoal', gravidade: 3,
     perguntas: ['O trabalho invade o tempo de família e descanso.', 'É difícil tirar férias ou folga sem culpa ou acúmulo.'],
     medida: 'Planejar férias/folgas com cobertura e respeitar limites de contato fora do horário.' },
 ];
@@ -109,7 +109,7 @@ const arred = (x) => Math.round(x * 100) / 100;
 export function agregarSetor(setor, respostas) {
   const validas = (Array.isArray(respostas) ? respostas : []).map(normalizarResposta).filter((r) => r && r.setor === setor);
   if (validas.length < K_MIN) {
-    return { setor: textoSeguro(setor, 60), suprimido: true, motivo: `Grupo com menos de ${K_MIN} respostas — resultado suprimido para proteger o anonimato (k ≥ ${K_MIN}).`, n: null, fatores: null, mediaGeral: null };
+    return { setor: textoSeguro(setor, 60), suprimido: true, motivo: `Grupo com menos de ${K_MIN} respostas, resultado suprimido para proteger o anonimato (k ≥ ${K_MIN}).`, n: null, fatores: null, mediaGeral: null };
   }
   const fatores = FATORES.map((f) => {
     const notas = validas.flatMap((r) => f.perguntas.map((_, i) => r.notas[`${f.id}${i + 1}`]));
@@ -219,12 +219,12 @@ export function relatorioMarkdown(empresa, respostas, plano, hojeISO) {
   const r = resultadoEmpresa(respostas);
   const inv = gerarInventario(respostas);
   const linhas = [
-    `# Riscos psicossociais (NR-1) — ${escaparMarkdown(textoSeguro(empresa, 80) || 'Empresa demo')}`, '',
+    `# Riscos psicossociais (NR-1), ${escaparMarkdown(textoSeguro(empresa, 80) || 'Empresa demo')}`, '',
     `- Gerado em: ${hoje} · Vigência da obrigação no PGR: ${VIGENCIA} (Portaria MTE nº 1.419/2024)`,
-    `- Suspensão das sanções (STF, ADPF 1316): vence por volta de ${SANCOES_SUSPENSAS_ATE} — a obrigação nunca foi suspensa.`,
+    `- Suspensão das sanções (STF, ADPF 1316): vence por volta de ${SANCOES_SUSPENSAS_ATE}, a obrigação nunca foi suspensa.`,
     `- Anonimato: resultados só em grupos com k ≥ ${K_MIN} respostas (LGPD). Setores visíveis: ${r.visiveis}; suprimidos: ${r.suprimidos}.`,
-    r.mediaGeral !== null ? `- Média geral de exposição: ${r.mediaGeral}/5` : '- Média geral suprimida (há setor com grupo pequeno — anti-diferenciação).',
-    '', '> Ferramenta de organização do processo — **não substitui o profissional de SST** nem é parecer jurídico.', '',
+    r.mediaGeral !== null ? `- Média geral de exposição: ${r.mediaGeral}/5` : '- Média geral suprimida (há setor com grupo pequeno, anti-diferenciação).',
+    '', '> Ferramenta de organização do processo, **não substitui o profissional de SST** nem é parecer jurídico.', '',
     '## Resultado por setor', '',
   ];
   for (const s of r.setores) {
@@ -234,11 +234,11 @@ export function relatorioMarkdown(empresa, respostas, plano, hojeISO) {
   }
   linhas.push('', '## Inventário de riscos (para o PGR)', '');
   if (!inv.length) linhas.push('Nenhum fator moderado ou acima nos setores visíveis.');
-  for (const l of inv) linhas.push(`- [${l.classe}] ${escaparMarkdown(l.setor)} — ${l.fatorNome}: média ${l.media}/5, nível ${l.nivel} (P${l.probabilidade} × G${l.gravidade}). Medida: ${l.medidaSugerida}`);
+  for (const l of inv) linhas.push(`- [${l.classe}] ${escaparMarkdown(l.setor)}, ${l.fatorNome}: média ${l.media}/5, nível ${l.nivel} (P${l.probabilidade} × G${l.gravidade}). Medida: ${l.medidaSugerida}`);
   linhas.push('', '## Plano de ação', '');
   const acoes = (Array.isArray(plano) ? plano : []).map(normalizarAcao).filter(Boolean);
   if (!acoes.length) linhas.push('Sem ações registradas.');
-  for (const a of acoes) linhas.push(`- [${a.status === 'concluida' ? 'x' : ' '}] (${a.classe}) ${escaparMarkdown(a.setor)} — ${a.fatorNome}: ${escaparMarkdown(a.acao)} Responsável: ${escaparMarkdown(a.responsavel || 'a definir')} · Prazo: ${a.prazo || 'a definir'}${a.evidencia ? ` · Evidência: ${escaparMarkdown(a.evidencia)}` : ''}`);
+  for (const a of acoes) linhas.push(`- [${a.status === 'concluida' ? 'x' : ' '}] (${a.classe}) ${escaparMarkdown(a.setor)}, ${a.fatorNome}: ${escaparMarkdown(a.acao)} Responsável: ${escaparMarkdown(a.responsavel || 'a definir')} · Prazo: ${a.prazo || 'a definir'}${a.evidencia ? ` · Evidência: ${escaparMarkdown(a.evidencia)}` : ''}`);
   return linhas.join('\n') + '\n';
 }
 // Exportação: SÓ agregados de grupos k ≥ 5 + plano. Resposta individual e
