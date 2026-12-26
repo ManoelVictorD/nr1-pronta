@@ -78,3 +78,7 @@ reexercitados no HEAD remoto `2f18f44aa52dbd0087a7e7256bbdab8ea4106413`
 (gzip 25.924) contra teto 53.366 (gzip 27.488) com rc=0, suíte
 70/70. ESP-15 PASSA e ESP-16 PASSA neste HEAD; detalhe em
 `docs/AUDITORIA-ESPECIALIZADA.md` (seção varredura semanal 2026-12-21).
+
+## ESP-01 Produto: passada de 26/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `8a5876c76c8d11000d018ae4fa62b5ea7095126a` e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 26/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com importância, evidência, teste do quadrante importante sem evidência e decisão registrada, e mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
