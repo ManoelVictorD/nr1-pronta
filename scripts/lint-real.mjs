@@ -6,7 +6,7 @@
 import { closeSync, openSync, readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-const pular = new Set(['node_modules','.git','coverage','dist']);
+const pular = new Set(['node_modules','.git','coverage','dist','.stryker-tmp']);
 const arquivos = [];
 (function andar(d) {
   for (const entrada of readdirSync(d, { withFileTypes: true })) {

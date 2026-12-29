@@ -15,7 +15,7 @@ import { extname, join, relative } from "node:path";
 const RAIZ = process.cwd();
 const BASELINE = join(RAIZ, "scripts", "design-lint.baseline.json");
 const PULAR_DIR = new Set(["node_modules", ".git", "dist", "dist-electron",
-  "coverage", "release", "build", "vendor", "visual-baselines", "tests",
+  "coverage", "release", "build", "vendor", "visual-baselines", "tests", ".stryker-tmp",
   "test", "__tests__", "e2e"]);
 const EXT_CSS = new Set([".css", ".scss", ".sass", ".less", ".html", ".htm",
   ".tsx", ".jsx", ".vue", ".svelte"]);

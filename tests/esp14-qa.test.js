@@ -22,7 +22,7 @@ function arquivos(dir, exts, acc = []) {
   const abs = join(ROOT, dir);
   if (!existsSync(abs)) return acc;
   for (const nome of readdirSync(abs)) {
-    if (["node_modules", ".git", "dist", "build", "coverage"].includes(nome)) continue;
+    if (["node_modules", ".git", "dist", "build", "coverage", ".stryker-tmp"].includes(nome)) continue;
     const rel = dir ? `${dir}/${nome}` : nome;
     const st = statSync(join(ROOT, rel));
     if (st.isDirectory()) arquivos(rel, exts, acc);
@@ -30,11 +30,23 @@ function arquivos(dir, exts, acc = []) {
   }
   return acc;
 }
-const codigo = arquivos("", [".js", ".mjs", ".ts", ".tsx"])
+// O Stryker instrumenta o arquivo sob mutacao no sandbox e o cabecalho
+// gerado por ele contem o trecho exato abaixo (deteccao de global). Esse
+// codigo e da ferramenta, nao do produto, e nao vai para producao:
+// remove-se SOMENTE esse trecho exato, e somente quando o marcador
+// __stryker__ esta presente no texto lido. Qualquer outro uso de
+// new Function continua reprovando (regressao no teste de sink).
+const TRECHO_CABECALHO_STRYKER =
+  /typeof globalThis === 'object' && globalThis && globalThis\.Math === Math && globalThis \|\| new Function\("return this"\)\(\)/g;
+const semCabecalhoStryker = (texto) =>
+  texto.includes("__stryker__")
+    ? texto.replace(TRECHO_CABECALHO_STRYKER, "globalThis")
+    : texto;
+const codigo = semCabecalhoStryker(arquivos("", [".js", ".mjs", ".ts", ".tsx"])
   .filter((f) => !/(^|\/)(tests?|__tests__)\//.test(f) && !f.includes("scripts/"))
   .slice(0, 400)
   .map((f) => { try { return ler(f); } catch { return ""; } })
-  .join("\n");
+  .join("\n"));
 // PRNG com semente fixa: a mesma semente reexecuta a mesma falha (A159).
 function rng(semente) {
   let a = semente >>> 0;
@@ -52,6 +64,12 @@ describe("ESP-14 pentest de superficie", () => {
     expect(codigo).not.toMatch(/\beval\s*\(/);
     expect(codigo).not.toMatch(/new Function\s*\(/);
     expect(codigo).not.toMatch(/(api[_-]?key|secret|password|senha)\s*[:=]\s*["'][^"']{8,}["']/i);
+    // Regressao da remocao estreita: sink real continua detectado, com ou
+    // sem o marcador do Stryker no texto.
+    expect(semCabecalhoStryker('const f = new Function("return 1");'))
+      .toMatch(/new Function\s*\(/);
+    expect(semCabecalhoStryker('__stryker__; const f = new Function("return 1");'))
+      .toMatch(/new Function\s*\(/);
   });
   it("pagina com CSP, noopener e sem sub-recurso http", () => {
     if (!CFG.html) return;

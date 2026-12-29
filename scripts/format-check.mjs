@@ -6,7 +6,7 @@
 // readFileSync(fd)): o conteudo conferido e o do arquivo aberto.
 import { closeSync, openSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-const pular = new Set(['node_modules','.git','coverage','dist']);
+const pular = new Set(['node_modules','.git','coverage','dist','.stryker-tmp']);
 let erros = 0, total = 0;
 (function andar(d) {
   for (const entrada of readdirSync(d, { withFileTypes: true })) {

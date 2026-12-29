@@ -17,7 +17,7 @@ const CLASSES = ["piso-falha-rede"];
 function arquivos(dir, prefixo = "") {
   const out = [];
   for (const nome of readdirSync(dir)) {
-    if (["node_modules", ".git", "dist", "build", "coverage", ".venv", "vendor", "target"].includes(nome)) continue;
+    if (["node_modules", ".git", "dist", "build", "coverage", ".venv", "vendor", "target", ".stryker-tmp"].includes(nome)) continue;
     const caminho = join(dir, nome);
     const rel = prefixo ? prefixo + "/" + nome : nome;
     if (statSync(caminho).isDirectory()) out.push(...arquivos(caminho, rel));
