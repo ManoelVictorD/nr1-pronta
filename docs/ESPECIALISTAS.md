@@ -86,3 +86,18 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `8a5876c76c8d11000d0
 ## ESP-01 Produto, passada de 29/12/2026
 
 Base relida no remoto antes da edição: `ea19a1f7f2ab` (`ea19a1f7f2abbb1bce1594fd520f6cec11593b50`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, perfil e amostra alvo como estimativa, as quatro perguntas abertas, critério para resposta inválida fora das curvas, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo somente como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, demanda, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 29/12/2026, base `a58fbe36dcbc6623cb8be7a390e93660caec2d5b`
+
+Diagnóstico anônimo de riscos psicossociais por setor, com k maior ou
+igual a 5, inventário no formato do PGR e plano de ação, tudo local.
+
+| Disciplina | Veredito | Prova |
+| --- | --- | --- |
+| ESP-08 desktop | N/A | docs/DESKTOP.md é molde, não aplicativo; sem Electron, sem recurso experimental, Blink ou preload. |
+| ESP-09 IoT | N/A | Sem firmware e sem dispositivo. |
+| ESP-10 cloud e SRE | N/A | Roda no aparelho com 0 processos de servidor; decisão em docs/SLO.md e, sem Kubernetes, sem PodDisruptionBudget. |
+| ESP-11 ofensiva | N/A | Sem servidor HTTP, sem parâmetro de consulta, corpo ou cookie e sem limite de uso único disputado em paralelo. |
+| ESP-12 defensiva e AppSec | PASSA | Dois escopos provados em tests/esp08-14-2026-12-29.test.js: o agregado da empresa A só contém os setores dela e o da B só os dela, na lista e na exportação. Integridade da versão publicada, SSDF PS.2, pelo SBOM SPDX atestado da release por tag, conferível com `gh attestation verify sbom.spdx.json --repo ManoelVictorD/nr1-pronta`. |
+| ESP-13 privacidade e LGPD | PASSA | Prazo do diagnóstico local, eliminação, supressão de grupo pequeno e análise de impacto no PRIVACY.md, artigos 15, 16, 5 XVII e 38. |
+| ESP-14 QA | PASSA | Caso de uso do diagnóstico ao plano nos três fluxos e adivinhação de erro na fronteira do k e em nota fora da escala, no arquivo novo. |
