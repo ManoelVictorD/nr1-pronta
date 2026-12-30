@@ -101,3 +101,19 @@ igual a 5, inventário no formato do PGR e plano de ação, tudo local.
 | ESP-12 defensiva e AppSec | PASSA | Dois escopos provados em tests/esp08-14-2026-12-29.test.js: o agregado da empresa A só contém os setores dela e o da B só os dela, na lista e na exportação. Integridade da versão publicada, SSDF PS.2, pelo SBOM SPDX atestado da release por tag, conferível com `gh attestation verify sbom.spdx.json --repo ManoelVictorD/nr1-pronta`. |
 | ESP-13 privacidade e LGPD | PASSA | Prazo do diagnóstico local, eliminação, supressão de grupo pequeno e análise de impacto no PRIVACY.md, artigos 15, 16, 5 XVII e 38. |
 | ESP-14 QA | PASSA | Caso de uso do diagnóstico ao plano nos três fluxos e adivinhação de erro na fronteira do k e em nota fora da escala, no arquivo novo. |
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Diagnostico psicossocial sem imagem de conteudo: img, picture, fundo
+raster e new Image buscados, nada na pagina, ESP-15 N/A nomeado.
+ESP-16 aplicado nas quatro rotas, Diagnostico anonimo, Inventario de
+riscos, Plano de acao e Fontes e limites, titulo por rota sem nome de
+empresa nem de quem respondeu. O registro do service worker e o
+except do check-links ganharam justificativa escrita, captura vazia
+zerada (ESP-17). Criado .env.example com navegador, raiz da QA e
+sinal de CI, sem valor real, e o .gitignore ja protegia variantes com
+excecao do exemplo (ESP-18). ESP-19 ja estava correto, revisao de
+dependencia so em pull_request bloqueando severidade alta, SHA
+completo. ESP-20 no SLO trata de grupo pequeno exposto e media que
+identifica setor. ESP-21 N/A: media e matriz de priorizacao por
+regra, sem treino nem modelo na busca executada.

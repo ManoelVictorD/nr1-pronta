@@ -226,6 +226,8 @@ function paginaFontes() {
 }
 function render() {
   const rota = location.hash || '#/';
+  const titulos = { inventario: 'Inventário de riscos', plano: 'Plano de ação', fontes: 'Fontes e limites' };
+  document.title = `${titulos[rota.split('/')[1]] ?? 'Diagnóstico anônimo'}: NR1 Pronta, riscos psicossociais no PGR`;
   if (rota === '#app') return; // skip link: so move o foco, nao e rota
   if (rota.startsWith('#/inventario')) paginaInventario();
   else if (rota.startsWith('#/plano')) paginaPlano();
@@ -234,7 +236,7 @@ function render() {
 }
 window.addEventListener('hashchange', render);
 render();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => { /* sem service worker o diagnostico segue online, sem travar a coleta anonima */ }); }
 
 // Cofre (ESP-13): estado cifrado carrega async; legado migra.
 void (async () => {
