@@ -125,3 +125,116 @@ A candidata desta rodada: comparativo entre dois ciclos de diagnóstico anônimo
 ### Sensibilidade de preço de Van Westendorp
 
 Antes de coletar qualquer resposta, o conceito precificado fica declarado: versão para PME com vários ciclos de diagnóstico guardados, inventário e plano de ação exportáveis para o profissional de SST revisar. Unidade de cobrança: reais por mês, por empresa com diagnóstico anônimo por setor ativo. Quem responde: gestor de RH, dono de PME e profissional de SST que organizam riscos psicossociais no PGR. Amostra alvo, como estimativa de planejamento e não como fato: estimativa de planejamento: 25 respostas válidas antes de ler qualquer faixa. As quatro perguntas abertas são: a que preço esse conceito seria barato demais, a ponto de duvidar da qualidade; a que preço seria barato; a que preço seria caro; a que preço seria caro demais para considerar. Quem responder fora da ordem crescente entre as quatro tem a resposta contada como inválida, com o motivo registrado, e ela fica fora das curvas por critério declarado antes da coleta. Das respostas válidas saem as curvas acumuladas; a faixa aceitável fica entre o ponto de barateza marginal e o ponto de encarecimento marginal, e o ponto de indiferença e o ponto ótimo servem somente de referência de percepção, sem provar demanda. Preço publicado, se houver, nasce do cruzamento dessa faixa com custo, margem e teste real de compra. Estado em 29/12/2026: coleta não executada, nenhum preço afirmado; inválidas, curvas, pontos e decisão entram aqui quando a coleta acontecer.
+
+## Escolha, prazo, pontuação, metas e jornada, 02/01/2027
+
+### Análise conjunta de escolha
+
+Decisão que esta análise sustenta: montar o diagnóstico de riscos psicossociais mantido sem adivinhar o que a PME e o profissional de SST valorizam entre anonimato provado, inventário pronto para o PGR e acompanhamento do plano. Em vez de perguntar atributo por atributo, a pessoa escolhe entre perfis completos combinados, e a troca aceita em cada escolha revela o peso de cada atributo.
+Quem escolhe: dono de PME sem SESMT próprio e profissional de SST que precisam começar o PGR com fatores psicossociais sem expor nenhum trabalhador. Só entra na amostra quem vive a situação descrita, com triagem registrada junto das respostas.
+Atributos e níveis, tirados do produto real e das candidatas registradas neste documento:
+
+- anonimato do diagnóstico: resultado só por setor com k maior ou igual a 5 e média geral suprimida com setor pequeno; ou resultado por setor sem mínimo; ou resposta identificada.
+- profundidade do questionário: 20 afirmações em 10 fatores com frequência de 1 a 5; ou questionário curto de triagem; ou formulário livre de texto.
+- saída para o PGR: inventário de riscos e plano de ação com responsável, prazo, status e evidência; ou só gráfico de resultado; ou só lista de fatores.
+- forma de uso: PWA local sem servidor e sem login, com exportação agregada; ou serviço hospedado com conta; ou planilha manual.
+- preço por empresa atendida: menor, intermediário ou maior dentro da faixa que a coleta de sensibilidade de preço indicar, sem valor fechado antes dela.
+
+Proibição declarada antes de montar os perfis: nenhum perfil mostra média de grupo com menos de 5 respostas, guarda nome, e-mail ou texto livre de quem respondeu, ou apresenta a triagem como laudo clínico ou parecer jurídico. Combinação proibida não entra em perfil nenhum, nem para testar limite.
+Tarefa de escolha: em cada tarefa, dois ou três perfis completos lado a lado, mais a opção de não escolher nenhum. Estimativa de planejamento: 10 tarefas por pessoa, ordem dos perfis variando entre pessoas e perfil repetido de conferência no meio, sem aviso.
+Hipótese declarada antes da coleta: anonimato provado por teste pesa mais que relatório bonito, e plano com responsável e prazo é obrigação para o inventário não virar papel esquecido. Hipótese é aposta registrada, não resultado.
+Amostra alvo: estimativa de planejamento de 20 pessoas válidas do perfil acima, antes de ler qualquer utilidade. Não é contagem de gente já ouvida.
+Leitura, só depois da coleta: utilidades parciais por nível e importância relativa de cada atributo, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com o custo de construir e manter cada nível e com teste real de uso ou de compra, porque escolha declarada em tarefa não é compra.
+Registro: análise não executada até 02/01/2027, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fechado nomeado: a versão para a PME começar o PGR fechada em quatro semanas contadas da abertura do ciclo, com a obrigação da NR-1 já vigente desde 26/05/2026. A data não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada como fato: o marco é do próprio produto e a classificação vale para esse prazo.
+Repartição do esforço do prazo, como estimativa de planejamento: Must Have com 55 por cento, no teto de sessenta por cento ou abaixo dele; Should Have com 25 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+#### Must Have, sem o qual a entrega não sai neste prazo
+
+- questionário anônimo só com setor e frequência nas 20 afirmações dos 10 fatores: campo identificador destruiria a confiança de quem responde sobre assédio e carga.
+- resultado por setor só com 5 ou mais respostas, com a média geral suprimida enquanto houver setor pequeno: sem a trava anti-diferenciação, o grupo pequeno é deduzido pela conta inversa.
+- inventário de riscos com nível por probabilidade e gravidade e medida de controle sugerida: sem inventário no formato do PGR, o diagnóstico não entra no documento exigido.
+
+#### Should Have, importante e cortável se o prazo apertar
+
+- plano de ação com responsável, prazo por classe de risco, status e evidência: risco nomeado sem dono e sem data não sai do papel na fiscalização.
+- exportação do relatório para o PGR, do inventário em CSV e do agregado em JSON, só com grupos k maior ou igual a 5: o arquivo que sai precisa carregar a mesma proteção da tela.
+
+#### Could Have, contingência em torno de vinte por cento do esforço
+
+- comparação entre setores grandes e evolução entre coletas: mostra onde a intervenção funcionou, depois do primeiro ciclo fechado.
+- lembrete de plano vencendo com a evidência pedida: ajuda a não deixar ação crítica passar dos 15 dias, com folga no prazo.
+
+#### Won't Have this time, exclusão registrada para este prazo
+
+- diagnóstico clínico, triagem de pessoa ou recomendação de tratamento: o instrumento é organizacional; saúde de pessoa é com profissional habilitado.
+- identificação de quem respondeu para cobrança ou retaliação: expor respondente é o oposto do desenho e inviabiliza qualquer coleta honesta.
+
+Item novo que aparecer no meio do prazo entra na fila e não empurra a data: quem cede é o escopo, nunca o prazo nomeado acima. Mudança de categoria só com registro datado nesta seção e motivo escrito, para a exclusão registrada não voltar por conversa informal.
+
+### Pontuação RICE das iniciativas candidatas
+
+A obrigação está vigente e a PME não sabe por onde começar, com medo de expor a própria equipe. As candidatas foram ordenadas por começar certo, sem quebrar o anonimato no caminho.
+
+Período nomeado: primeiro trimestre de 2027. Alcance em empresas começando o diagnóstico estimadas no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| relatório executivo de uma página com os fatores críticos e as ações vencendo | 650 | 1 | 80 por cento | 0,5 | 1040 |
+| acompanhamento do plano de ação com vencimento, evidência e histórico por ação | 700 | 2 | 80 por cento | 1,5 | 746,7 |
+| importação da estrutura de setores por CSV com conferência do tamanho de cada grupo | 600 | 1 | 80 por cento | 1 | 480 |
+| questionário acessível com áudio e fonte grande para baixa escolaridade | 550 | 2 | 50 por cento | 1,5 | 366,7 |
+| segunda coleta comparável com o mesmo desenho anônimo e evolução por fator | 500 | 2 | 50 por cento | 1,5 | 333,3 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- relatório executivo de uma página com os fatores críticos e as ações vencendo: dono de PME decide em uma página, não em quarenta de anexo.
+- acompanhamento do plano de ação com vencimento, evidência e histórico por ação: plano sem acompanhamento morre depois da primeira exportação para o PGR.
+- importação da estrutura de setores por CSV com conferência do tamanho de cada grupo: setor cadastrado errado quebra o k antes da primeira resposta.
+- questionário acessível com áudio e fonte grande para baixa escolaridade: quem mais sofre o risco psicossocial é quem menos lê formulário longo.
+- segunda coleta comparável com o mesmo desenho anônimo e evolução por fator: sem repetir a medida, ninguém prova que a intervenção funcionou.
+
+Ordenação resultante: 1º relatório executivo de uma página com os fatores críticos e as ações vencendo (1040); 2º acompanhamento do plano de ação com vencimento, evidência e histórico por ação (746,7); 3º importação da estrutura de setores por CSV com conferência do tamanho de cada grupo (480); 4º questionário acessível com áudio e fonte grande para baixa escolaridade (366,7); 5º segunda coleta comparável com o mesmo desenho anônimo e evolução por fator (333,3). Limiar de corte deste ciclo: pontuação de 300 ou mais entra no próximo ciclo, o que seleciona 5 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo
+
+O rumo do ciclo é a PME começar o PGR com evidência defensável e nenhum trabalhador exposto. Relatório completo com grupo pequeno dedutível reprova o objetivo inteiro.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: empresa identifica, avalia e controla fatores psicossociais no PGR sem expor quem respondeu, com plano acompanhado até a evidência.
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: grupos pequenos suprimidos sem média, sem contagem e sem distribuição. Partida: trava k maior ou igual a 5 com anti-diferenciação e fuzz de 2000 iterações no CI. Meta: 0 vazamentos de grupo pequeno nas 2000 iterações e nos cenários nomeados. Evidência: relatório do fuzz e dos testes de anonimato no CI.
+- Resultado-chave 2: fatores com inventário, medida sugerida e plano quando o nível pedir. Partida: 10 fatores e 20 afirmações no questionário atual. Meta: 10 de 10 fatores com o caminho completo provado em cenário. Evidência: cenários versionados do questionário ao plano exportado.
+- Resultado-chave 3: exportações só com agregados de grupos grandes e plano, sem resposta individual. Partida: 3 formatos de exportação, relatório Markdown, inventário CSV e agregado JSON. Meta: 3 de 3 formatos conferidos campo a campo contra a regra do k. Evidência: arquivos exportados dos cenários inspecionados em teste.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
+
+### Mapeamento de histórias do usuário (story mapping, A206)
+
+Pessoa da história: dona de uma PME de 40 pessoas, sem SESMT, com a fiscalização podendo pedir o PGR. Começo nomeado: descobrir que a NR-1 passou a exigir fatores psicossociais no PGR. Fim nomeado: ter inventário, plano com dono e prazo e evidência para mostrar, sem expor ninguém. A espinha dorsal abaixo conta os passos na ordem em que a pessoa os vive, da esquerda para a direita, cada passo com frase curta de verbo e não nome de funcionalidade. Os detalhes pendurados em cada passo vão de cima para baixo, do indispensável ao refinamento, e os cortes horizontais formam fatias de entrega que atravessam a jornada inteira em vez de entregar uma parte perfeita com o resto faltando.
+
+1. Montar a empresa e os setores:
+   - cadastrar setores pensando no tamanho de cada grupo.
+   - entender o mínimo de 5 respostas por resultado.
+2. Coletar sem identificar:
+   - trabalhador responde só setor e frequência.
+   - nenhum nome, e-mail ou texto livre entra.
+3. Ler o resultado por setor:
+   - ver só grupos com 5 ou mais respostas.
+   - entender a média geral suprimida com setor pequeno.
+4. Transformar em inventário e plano:
+   - abrir os fatores moderados ou acima com nível e medida.
+   - nomear responsável, prazo e evidência de cada ação.
+5. Exportar e acompanhar:
+   - levar relatório, inventário e agregado só com grupos grandes.
+   - voltar para cobrar ação vencendo e registrar a evidência.
+
+Cortes de entrega, do esqueleto que anda ao refinamento:
+- Esqueleto que anda: coletar anônimo, ver o resultado de um setor grande e gerar o inventário.
+- Fatia seguinte: plano de ação com responsável e prazo e as três exportações protegidas.
+- Fatia posterior: acompanhamento de vencimento, segunda coleta comparável e questionário acessível.
+
+Lacuna nomeada no mapa: o plano ainda não cobra vencimento sozinho; ação crítica de 15 dias pode passar sem ninguém ser avisado. Lacuna escrita é trabalho visível na fila, nunca passo escondido da jornada. Quando um passo mudar de lugar ou uma fatia for cortada, o mapa é atualizado nesta seção com data e motivo, e a fatia entregue continua atravessando a história do começo ao fim.
